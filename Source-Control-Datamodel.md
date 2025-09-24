@@ -16,28 +16,6 @@ Goal: **Read and act on GitHub repos while keeping required permissions minimal.
   - Read/write access to individual repos (within the org)  
   - Tries to add access **before** org owner  
 
-## Diagrams
-
-flowchart TD
-    A[User logs in to Hive with GitHub] --> B[Hive checks installation_id]
-    B -->|Exists| C[Load dashboard]
-    B -->|Missing| D[Redirect to GitHub OAuth]
-    D --> E[User approves Hive Chat App]
-    E --> F[Hive receives OAuth token]
-    F --> G[Token stored in source_control_tokens]
-
-    C --> H[User attaches repo]
-    H -->|Org they control| I[Attach via org installation]
-    H -->|Org they don't control| J[Request org owner to install Hive App]
-
-    subgraph Tokens
-        T1[Login token]
-        T2[PM app token]
-        T3[App token per org]
-        T4[User-specific token per PM app]
-    end
-    G --> Tokens
-
 - **Evan (dev)**  
   - Read/write access to individual repos (within both org and personal account)  
 
