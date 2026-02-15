@@ -25,3 +25,27 @@ Use this JWT as a Bearer token for subsequent API calls:
 ```
 Authorization: Bearer eyJhbGciOiJkaXIi...
 ```
+
+
+## Example API Call
+
+List user's workspaces:
+
+```bash
+curl -X GET "https://hive.sphinx.chat/api/workspaces" \
+  -H "Authorization: Bearer eyJhbGciOiJkaXIi..."
+```
+
+**Response:**
+```json
+{
+  "workspaces": [
+    {
+      "id": "abc123",
+      "name": "My Workspace",
+      "slug": "my-workspace",
+      ...
+    }
+  ]
+}
+```
