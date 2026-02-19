@@ -32,7 +32,7 @@ Authorization: Bearer eyJhbGciOiJkaXIi...
 List user's workspaces:
 
 ```bash
-POST "https://hive.sphinx.chat/api/workspaces"
+GET "https://hive.sphinx.chat/api/workspaces"
 Content-Type: application/json
 Authorization: Bearer eyJhbGciOiJkaXIi...
 ```
