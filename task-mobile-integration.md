@@ -2,8 +2,6 @@
 
 API endpoints for listing workspace tasks and chatting with tasks.
 
-All endpoints require **NextAuth session cookie** authentication. The authenticated user must be a workspace owner or member.
-
 ---
 
 ## List Tasks
