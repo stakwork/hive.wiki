@@ -161,51 +161,6 @@ The AI response will arrive via Pusher on channel `task-{taskId}`, event `new-me
 
 ---
 
-## Send Message (Agent Mode)
-
-For tasks with `mode: "agent"`. Returns a streaming URL for direct SSE connection to the agent.
-
-```
-POST /api/agent
-```
-
-### Request Body
-
-```json
-{
-  "taskId": "string (required)",
-  "message": "string",
-  "artifacts": [{ "type": "ArtifactType", "content": {} }],
-  "model": "string (optional, AI model override)"
-}
-```
-
-### Response (200)
-
-```json
-{
-  "success": true,
-  "sessionId": "string",
-  "streamToken": "string (JWT for SSE auth)",
-  "streamUrl": "string (SSE endpoint on the pod)",
-  "resume": false,
-  "podUrls": {
-    "podId": "string",
-    "frontend": "string",
-    "ide": "string"
-  }
-}
-```
-
-### Agent Mode Flow
-
-1. `POST /api/agent` with the message
-2. Receive `streamUrl` + `streamToken` in the response
-3. Connect to `streamUrl` via SSE with Bearer token auth
-4. Stream agent responses directly over SSE
-
----
-
 ## Fetch Single Message
 
 Used after receiving a Pusher `new-message` event.
