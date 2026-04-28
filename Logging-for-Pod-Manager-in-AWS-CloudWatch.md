@@ -4,6 +4,14 @@ All logs are collected by Fluent Bit and routed to CloudWatch Logs based on name
 
 ## Log Group Structure
 
+Each pool has a log group for pool manager logs ie [/workspaces/workspace-cluster/pools/cmdx1snwz0001l204jdb1ah1n](https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#logsV2:log-groups/log-group/$252Fworkspaces$252Fworkspace-cluster$252Fpools$252Fcmdx1snwz0001l204jdb1ah1n)
+
+Each pool has a log group for pods logs ie [/workspaces/workspace-cluster/pools/cmdx1snwz0001l204jdb1ah1n/workspaces](https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#logsV2:log-groups/log-group/$252Fworkspaces$252Fworkspace-cluster$252Fpools$252Fcmdx1snwz0001l204jdb1ah1n$252Fworkspaces)
+
+The system node has a specific log group in [/workspaces/workspace-cluster/system](https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#logsV2:log-groups/log-group/$252Fworkspaces$252Fworkspace-cluster$252Fsystem)
+
+The system events have a specific log group in [/workspaces/workspace-cluster/system/events](https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#logsV2:log-groups/log-group/$252Fworkspaces$252Fworkspace-cluster$252Fsystem$252Fevents)
+
 ```
 /workspaces/{cluster-name}/
 ├── pools/
